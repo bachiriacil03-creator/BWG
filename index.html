@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BWG – BetaWebGuide</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;700;900&family=Noto+Kufi+Arabic:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ TOP BAR ═══ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo-mark">BWG</span>
+      <span class="logo-sub" data-i18n="logoSub">BetaWebGuide</span>
+    </div>
+    <div class="topbar-right">
+      <!-- Dark / Light toggle -->
+      <button class="icon-btn" id="themeToggle" title="Toggle theme">
+        <span class="material-icons-round">light_mode</span>
+      </button>
+      <!-- Language toggle -->
+      <button class="icon-btn lang-btn" id="langToggle" title="Switch language">
+        <span id="langLabel">AR</span>
+      </button>
+      <!-- Info icon -->
+      <div class="info-wrap">
+        <button class="icon-btn" id="infoBtn" title="About">
+          <span class="material-icons-round">info_outline</span>
+        </button>
+        <div class="info-tooltip" id="infoTooltip">
+          <span class="material-icons-round">copyright</span>
+          <span data-i18n="copyright">All rights reserved to Bachiri Acil &amp; Beta Club 2026</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════ PAGES ═══════ -->
+
+  <!-- ── HOME PAGE ── -->
+  <section class="page active" id="page-home">
+    <div class="home-hero">
+      <div class="hero-badge" data-i18n="heroBadge">Interactive Learning</div>
+      <h1 class="hero-title">
+        <span class="word-beta">Beta</span><span class="word-web">Web</span><span class="word-guide">Guide</span>
+      </h1>
+      <p class="hero-desc" data-i18n="heroDesc">
+        Your beginner-friendly playground for HTML, CSS, and VS Code extensions.
+      </p>
+      <div class="home-cards">
+        <button class="home-card" id="goHTML" onclick="navigate('html')">
+          <div class="card-icon html-icon">
+            <span class="material-icons-round">code</span>
+          </div>
+          <span class="card-label">HTML</span>
+          <span class="card-desc" data-i18n="htmlCardDesc">Tags &amp; Attributes</span>
+          <span class="card-arrow material-icons-round">arrow_forward</span>
+        </button>
+        <button class="home-card" id="goCSS" onclick="navigate('css')">
+          <div class="card-icon css-icon">
+            <span class="material-icons-round">palette</span>
+          </div>
+          <span class="card-label">CSS</span>
+          <span class="card-desc" data-i18n="cssCardDesc">Properties &amp; Selectors</span>
+          <span class="card-arrow material-icons-round">arrow_forward</span>
+        </button>
+        <button class="home-card" id="goExt" onclick="navigate('extensions')">
+          <div class="card-icon ext-icon">
+            <span class="material-icons-round">extension</span>
+          </div>
+          <span class="card-label" data-i18n="extLabel">VS Code Ext.</span>
+          <span class="card-desc" data-i18n="extCardDesc">Must-have tools</span>
+          <span class="card-arrow material-icons-round">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+    <!-- decorative blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </section>
+
+  <!-- ── HTML PAGE ── -->
+  <section class="page" id="page-html">
+    <div class="page-header">
+      <button class="back-btn" onclick="navigate('home')">
+        <span class="material-icons-round">arrow_back</span>
+      </button>
+      <div>
+        <h2 class="page-title"><span class="accent">HTML</span> <span data-i18n="tagsTitle">Tags Explorer</span></h2>
+        <p class="page-subtitle" data-i18n="htmlSubtitle">Click any tag to explore and edit it live</p>
+      </div>
+      <div class="search-wrap">
+        <span class="material-icons-round search-icon">search</span>
+        <input type="text" id="htmlSearch" class="search-input" data-placeholder-i18n="searchPlaceholder" placeholder="Search tags…" />
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- Tag list -->
+      <div class="tag-list" id="htmlTagList"></div>
+
+      <!-- Live editor + preview -->
+      <div class="editor-panel">
+        <div class="panel-label" data-i18n="editorLabel">Live Editor</div>
+        <div id="htmlEditorArea" class="editor-area">
+          <p class="placeholder-hint" data-i18n="selectHint">← Select a tag to start exploring</p>
+        </div>
+        <div class="preview-label">
+          <span class="material-icons-round">visibility</span>
+          <span data-i18n="previewLabel">Live Preview</span>
+        </div>
+        <div class="preview-box" id="htmlPreview">
+          <iframe id="htmlPreviewFrame" title="HTML Preview" sandbox="allow-scripts"></iframe>
+        </div>
+        <div class="code-out-label" data-i18n="generatedCode">Generated Code</div>
+        <pre class="code-out" id="htmlCodeOut"><code></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CSS PAGE ── -->
+  <section class="page" id="page-css">
+    <div class="page-header">
+      <button class="back-btn" onclick="navigate('home')">
+        <span class="material-icons-round">arrow_back</span>
+      </button>
+      <div>
+        <h2 class="page-title"><span class="accent">CSS</span> <span data-i18n="propsTitle">Properties Explorer</span></h2>
+        <p class="page-subtitle" data-i18n="cssSubtitle">Tweak values and see instant visual changes</p>
+      </div>
+      <div class="search-wrap">
+        <span class="material-icons-round search-icon">search</span>
+        <input type="text" id="cssSearch" class="search-input" data-placeholder-i18n="searchPlaceholder" placeholder="Search properties…" />
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="tag-list" id="cssTagList"></div>
+
+      <div class="editor-panel">
+        <div class="panel-label" data-i18n="editorLabel">Live Editor</div>
+        <div id="cssEditorArea" class="editor-area">
+          <p class="placeholder-hint" data-i18n="selectHint">← Select a property to start exploring</p>
+        </div>
+        <div class="preview-label">
+          <span class="material-icons-round">visibility</span>
+          <span data-i18n="previewLabel">Live Preview</span>
+        </div>
+        <div class="preview-box" id="cssPreview">
+          <div class="css-demo-box" id="cssDemoBox">
+            <span data-i18n="demoText">Hello, CSS!</span>
+          </div>
+        </div>
+        <div class="code-out-label" data-i18n="generatedCode">Generated Code</div>
+        <pre class="code-out" id="cssCodeOut"><code></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EXTENSIONS PAGE ── -->
+  <section class="page" id="page-extensions">
+    <div class="page-header">
+      <button class="back-btn" onclick="navigate('home')">
+        <span class="material-icons-round">arrow_back</span>
+      </button>
+      <div>
+        <h2 class="page-title"><span class="accent" data-i18n="extLabel">VS Code Ext.</span> <span data-i18n="extPageTitle">Collection</span></h2>
+        <p class="page-subtitle" data-i18n="extSubtitle">Essential extensions to supercharge your workflow</p>
+      </div>
+      <div class="search-wrap">
+        <span class="material-icons-round search-icon">search</span>
+        <input type="text" id="extSearch" class="search-input" data-placeholder-i18n="searchPlaceholder" placeholder="Search extensions…" />
+      </div>
+    </div>
+    <div class="ext-grid" id="extGrid"></div>
+  </section>
+
+  <script src="s.js"></script>
+</body>
+</html>
